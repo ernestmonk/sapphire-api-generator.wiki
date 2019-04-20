@@ -57,9 +57,9 @@ This is where the industry seems to be heading. Companies, especially large ones
 
 The services is where all the messy business logic lives. These are as ‘fat’ as needed and smart - brains of the app. They take in inputs from the controller, which ultimately came from the user. The service may then interface with the database, external APIs or even other services to get more data or persist the processed input. The service may then do more processing on results of databases, APIs, other services etc. and pass the final result back to the controller.
 
-Why?
+# Why?
 
-The ideology behind this kind of organization is that code reuse is maximised as routes are all similar to each other, controllers are all similar to each other and models are all similar to each other. This makes it very easy extend the app and to add the most basic RESTful resources with the option to add advanced logic if and when needed in a single location, the services. Separation of logic like this should be easier to test too.
+The ideology behind this kind of organisation is that code reuse is maximised as routes are all similar to each other, controllers are all similar to each other and models are all similar to each other. This makes it very easy extend the app and to add the most basic RESTful resources with the option to add advanced logic if and when needed in a single location, the services. Separation of logic like this should be easier to test too.
 
 Major advantage of why big players like Amazon and GitHub especially are moving towards this is that they have a huge array of products and large user bases. Service based architecture allows them to scale pretty much indefinitely. 
 
