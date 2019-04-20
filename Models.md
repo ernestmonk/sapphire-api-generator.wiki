@@ -1,4 +1,5 @@
-# Models (WIKI. WIP)
+# Models
+# (this Wiki page is currently heavily work in progress :) )
 
 ## Important differences of JSON backed schemas and typical Mongoose model definitions
 
