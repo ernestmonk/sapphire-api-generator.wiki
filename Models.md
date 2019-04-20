@@ -8,7 +8,9 @@
 Example mixed type, which can hold any value.
 ```
 ...
+
 "exampleMixed": { "type": "Schema.Types.Mixed", "default": "{example: { complex: 'type' } }" },
+
 ...
 ```
 
