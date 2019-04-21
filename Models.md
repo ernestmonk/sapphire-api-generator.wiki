@@ -1,12 +1,17 @@
 # Models
-# (this Wiki page is currently heavily work in progress :) )
+
+## Overview
+
+In order for Sapphire to **update** the models, **seed** and **generate** tests, the models are stored in **JSON** format for easy reading and writing. The user has the option to **inline** their model generation which will place the models inside the model javascript files as objects. The penalty of inlining is that user may not use Sapphire to update, seed or generate tests for those models as the plain javascript cannot currently be parsed by Sapphire. 
+
+Every attempt will be made to make the JSON model definitions match those usually seen in javascript, but it's important to know some of the slight differences that present themselves with models stored as JSON.
 
 ## Important differences of JSON backed schemas and typical Mongoose model definitions
 
-### In general, you must put default values in strings for Sapphire to load them correctly.
+#### In general, you must put default values in strings for Sapphire to load them correctly.
 
 Example mixed type, which can hold any value.
-```
+```javascript
 ...
 
 "exampleMixed": { "type": "Schema.Types.Mixed", "default": "{example: { complex: 'type' } }" },
@@ -14,11 +19,11 @@ Example mixed type, which can hold any value.
 ...
 ```
 
-### For JSON backed schemas, currently only field object definitions are supported!
+#### For JSON backed schemas, currently only field object definitions are supported!
 
 Supported
 
-```
+```javascript
 ...
 
 "name" : { "type" : "String" },
@@ -28,7 +33,7 @@ Supported
 
 **NOT** supported
 
-```
+```javascript
 ...
 
 "name" : "String",
@@ -36,10 +41,10 @@ Supported
 ...
 ```
 
-### For JSON backed schemas default fields, you must use quoted string!
+#### For JSON backed schemas default fields, you must use quoted string!
 
-_note the single quotes '' inside the double quotes "" for *example*_
-```
+_Note the single quotes '' inside the double quotes "" for ***example***_
+```javascript
 ...
 
 "name" : { "type": "String", "default" : "'example'" },
@@ -47,9 +52,9 @@ _note the single quotes '' inside the double quotes "" for *example*_
 ...
 ```
 
-Even with enum, you must use the same style for default. With regular Mongoose it's possible to do as follows:
+Even with enum, you must do the same as above for default. With regular Mongoose it's possible to do as follows:
 
-```
+```javascript
 ...
 
 "name" : { "type": "String", "enum" : ["a" , "b", "c" ] "default" : ['c'] },
@@ -59,7 +64,7 @@ Even with enum, you must use the same style for default. With regular Mongoose i
 
 Currently with Sapphire and JSON backed schemas however, you must use:
 
-```
+```javascript
 ...
 
 "name" : { "type": "String", "enum" : ["a" , "b", "c" ] "default" : "'c'" },
@@ -67,9 +72,9 @@ Currently with Sapphire and JSON backed schemas however, you must use:
 ...
 ```
 
-## Valid JSON schema example:
+### Valid JSON schema example:
 
-```
+```javascript
 {
   "socialId": {
     "type": "String",
