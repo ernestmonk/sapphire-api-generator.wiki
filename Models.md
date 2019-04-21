@@ -2,13 +2,13 @@
 
 ## Overview
 
-In order for Sapphire to **update** the models, **seed** and **generate** tests, the models are stored in **JSON** format for easy reading and writing. The user has the option to **inline** their model generation which will place the models inside the model javascript files as objects. The penalty of inlining is that user may not use Sapphire to update, seed or generate tests for those models as the plain javascript cannot currently be parsed by Sapphire. 
+In order for [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) to **update** the models, **seed** and **generate** tests, the models are stored in **JSON** format for easy reading and writing. The user has the option to **inline** their model generation which will place the models inside the model javascript files as objects. The penalty of inlining is that user may not use [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) to update, seed or generate tests for those models as the plain javascript cannot currently be parsed by [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire). 
 
 Every attempt will be made to make the JSON model definitions match those usually seen in javascript, but it's important to know some of the slight differences that present themselves with models stored as JSON.
 
 ## Important differences of JSON backed schemas and typical Mongoose model definitions
 
-#### In general, you must put default values in strings for Sapphire to load them correctly.
+#### In general, you must put default values in strings for [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) to load them correctly.
 
 Example mixed type, which can hold any value.
 ```javascript
@@ -62,7 +62,7 @@ Even with enum, you must do the same as above for default. With regular Mongoose
 ...
 ```
 
-Currently with Sapphire and JSON backed schemas however, you must use:
+Currently with [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) and JSON backed schemas however, you must use:
 
 ```javascript
 ...
