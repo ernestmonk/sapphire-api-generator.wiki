@@ -2,7 +2,7 @@
 
 ## Overview
 
-In order for [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) to **update** the models, **seed** and **generate** tests, the models are stored in **JSON** format for easy reading and writing. The user has the option to **inline** their model generation which will place the models inside the model javascript files as objects. The penalty of inlining is that user may not use [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) to update, seed or generate tests for those models as the plain javascript cannot currently be parsed by [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire). 
+In order for [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) to **update** the models, **seed** and **generate tests**, the models are stored in **JSON** format for easy reading and writing. The user has the option to **inline** their model generation which will place the models inside the model javascript files as objects. The penalty of inlining is that user may not use [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) to update, seed or generate tests for those models as the plain javascript cannot currently be parsed by [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire). 
 
 Every attempt will be made to make the JSON model definitions match those usually seen in javascript, but it's important to know some of the slight differences that present themselves with models stored as JSON.
 
