@@ -1,7 +1,5 @@
 # Welcome to the sapphire-api-generator wiki! 
 
-# (this Wiki is currently *heavily* work in progress :) )
-
 ## Basics
 
 Basic outline of the folder and app structure
