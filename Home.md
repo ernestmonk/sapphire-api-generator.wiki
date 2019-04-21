@@ -6,7 +6,7 @@
 
 Basic outline of the folder and app structure
 
-E.g. **GET** http://localhost:3001/api/v1/users
+e.g. **GET** http://localhost:3001/api/v1/users
 
 ###### Basic request-response cycle (control flow).
 
@@ -50,8 +50,11 @@ This approach allows great flexibility as services can begin their life locally 
 
 ### Routes
 
-Map API endpoints (e.g. /api/v1/users) and HTTP verbs (e.g. GET, POST, PUT, DELETE) to a controller callback.
-Attach middleware to any route that needs it (e.g. add authorisation middleware that checks if user is presenting a correct JSON Web Token as part of being logged in before they can create a user profile. Code below is pseudo example, not 100% the code in the app, but sufficient example nonetheless).
+Map API endpoints e.g. **/api/v1/users** and HTTP verbs e.g. GET, POST, PUT, DELETE to a controller callback.
+Attach middleware to any route that needs it.
+
+e.g. add authorisation middleware that checks if user is presenting a correct JSON Web Token as part of being logged in before they can create a user profile.
+_Code below is pseudo example, not 100% the code in the app, but sufficient example nonetheless_.
 
 ```javascript
 const users = require("../controllers/users.controller");
