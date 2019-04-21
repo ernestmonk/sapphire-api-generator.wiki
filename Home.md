@@ -2,13 +2,13 @@
 
 ## Basics
 
-Basic outline of the folder and app structure
+Basic outline of [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) folder and app structure
 
 e.g. **GET** http://localhost:3001/api/v1/users
 
 ###### Basic request-response cycle (control flow).
 
-**User** _->_ **App** _->_ **Router** _->_ **Controller** _->_ **Service** _->_ **Model** _->_ **Service** _->_ **Controller** _->_ **User**
+**User** _->_ **App** _->_ **Router** _->_ **Controller** _->_ **Service** _->_ **[Model](https://github.com/ernest4/sapphire-api-generator/wiki/Models)** _->_ **Service** _->_ **Controller** _->_ **User**
 
 ###### Basic request-response cycle (file level).
 
@@ -28,9 +28,9 @@ e.g. **GET** http://localhost:3001/api/v1/users
 
 ## Important Notes and Overview
 
-The **server**, **routes**, **controllers** and **models** are all ‘_thin_’ and pretty ‘_dumb_’. Meaning that they do not possess any advanced or business specific logic. They simply take inputs with minimal processing and pass it to the next function/object.
+The **server**, **routes**, **controllers** and **[models](https://github.com/ernest4/sapphire-api-generator/wiki/Models)** are all ‘_thin_’ and pretty ‘_dumb_’. Meaning that they do not possess any advanced or business specific logic. They simply take inputs with minimal processing and pass it to the next function/object.
 
-The entire argument for Sapphire is that the Express context can be confined to server, routes and controllers and that majority of the time, most of that web framework context is a repetitive structure that can and should be automated away so that the web developer can focus on the business specific logic that's different app to app.
+The entire argument for [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) is that the Express context can be confined to server, routes and controllers and that majority of the time, most of that web framework context is a repetitive structure that can and should be automated away so that the web developer can focus on the business specific logic that's different app to app.
 
 This automation is essentially what the Rails and Sails frameworks aim to accomplish. The two main issues with Rails and Sails however, is that their generators follow MVC and are too rigid and opinionated. 
 
@@ -38,7 +38,7 @@ The issue with MVC is that there's often confusion of where to put the business 
 
 In addition to dealing with those anti-patterns, the rigidity of those frameworks often frustrates developers who try do something beyond the norm and need to find a way to do it the Rails way.
 
-Sapphire aims to offer an alternative by providing an SOA (Service Oriented Architecture) based approach which will allow the user to find a place for all that business logic that is encapsulated, easily testable and extensible - the services.
+[Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) aims to offer an alternative by providing an SOA (Service Oriented Architecture) based approach which will allow the user to find a place for all that business logic that is encapsulated, easily testable and extensible - the services.
 
 The services may be completely encapsulated and unaware that the inputs they are receiving are from Express framework, or any framework at all. The services are to be modular functions which take in inputs and produce outputs and have minimal dependancies on just the things they need to get their job done. The services can call other services and easily build up complex business logic from these modular blocks. They can perform local calculations and crunch some values, or make calls to other external APIs, it doesn't matter what they ultimately do as they are mere black boxes from callers point of view. The services should thus be easily unit testable.
 
@@ -64,7 +64,7 @@ app.route("/api/v1/users").post(checkJwt, users.createUser);
 
 Extract the input from the request body and call appropriate service(s), passing in the values of the user query and return the result (or error, if user action is invalid) back to the user.
 
-### Models
+### [Models](https://github.com/ernest4/sapphire-api-generator/wiki/Models)
 Define the schema and any database specific features (e.g. for MongoDB, instantiate Mongoose, define the schema, the validators, indexes and virtual methods).
 
 Beyond the jobs described, the routes, controllers and models may not do anything else:
