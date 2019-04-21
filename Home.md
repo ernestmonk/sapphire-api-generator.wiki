@@ -8,7 +8,7 @@ Basic outline of [Sapphire](https://github.com/ernest4/sapphire-api-generator/wi
 
 ###### Basic request-response cycle (control flow).
 
-**User** _->_ **App** _->_ **Router** _->_ **Controller** _->_ **Service** _->_ **[Model](https://github.com/ernest4/sapphire-api-generator/wiki/Models)** _->_ **Service** _->_ **Controller** _->_ **User**
+**User** _->_ **App** _->_ **Router** _->_ **Controller** _->_ **Service** _->_ **[Model](https://github.com/ernest4/sapphire-api-generator/wiki/Models)** _->_ **[Service](https://github.com/ernest4/sapphire-api-generator/wiki/Services)** _->_ **Controller** _->_ **User**
 
 ###### Basic request-response cycle (file level).
 
@@ -38,7 +38,7 @@ The issue with MVC is that there's often confusion of where to put the business 
 
 In addition to dealing with those anti-patterns, the rigidity of those frameworks often frustrates developers who try do something beyond the norm and need to find a way to do it the Rails way.
 
-[Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) aims to offer an alternative by providing an SOA (Service Oriented Architecture) based approach which will allow the user to find a place for all that business logic that is encapsulated, easily testable and extensible - the services.
+[Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) aims to offer an alternative by providing an SOA (Service Oriented Architecture) based approach which will allow the user to find a place for all that business logic that is encapsulated, easily testable and extensible - the [services](https://github.com/ernest4/sapphire-api-generator/wiki/Services).
 
 The services may be completely encapsulated and unaware that the inputs they are receiving are from Express framework, or any framework at all. The services are to be modular functions which take in inputs and produce outputs and have minimal dependancies on just the things they need to get their job done. The services can call other services and easily build up complex business logic from these modular blocks. They can perform local calculations and crunch some values, or make calls to other external APIs, it doesn't matter what they ultimately do as they are mere black boxes from callers point of view. The services should thus be easily unit testable.
 
@@ -75,7 +75,7 @@ Beyond the jobs described, the routes, controllers and models may not do anythin
 
 In short, everything should be kept simple and clean in the webapp framework context.
 
-### Services
+### [Services](https://github.com/ernest4/sapphire-api-generator/wiki/Services)
 
 This is where the industry seems to be heading. Companies, especially large ones such as Amazon and GitHub are moving towards service based architecture. In a nutshell, services break up your application logic into small reusable chunks. Indeed, this is an architecture that can scale _indefinitely_.
 
