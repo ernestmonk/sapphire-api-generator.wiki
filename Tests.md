@@ -46,4 +46,4 @@ A minimal boilerplate is set up here, ready for you to jump in and add test case
 
 ## Unit testing
 
-Services naturally lend themselves to unit testing as they are modular black boxes of encapsulated functionality. The user is free to write their own unit tests for services or anything else in the **tests/unit** folder.
+[Services](https://github.com/ernest4/sapphire-api-generator/wiki/Services) naturally lend themselves to unit testing as they are modular black boxes of encapsulated functionality. The user is free to write their own unit tests for services or anything else in the **tests/unit** folder.
