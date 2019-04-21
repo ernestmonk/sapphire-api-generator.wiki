@@ -4,7 +4,7 @@
 
 Basic outline of [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) folder and app structure
 
-e.g. **GET** http://localhost:3001/api/v1/users
+### Example request: **GET** http://localhost:3001/api/v1/users
 
 ###### Basic request-response cycle (control flow).
 
