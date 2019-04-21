@@ -2,29 +2,31 @@
 
 # (this Wiki is currently *heavily* work in progress :) )
 
+## Basics
+
 Basic outline of the folder and app structure
 
-E.g. GET http://localhost:3001/api/v1/users
+E.g. **GET** http://localhost:3001/api/v1/users
 
-Basic request-response cycle (control flow).
+##### Basic request-response cycle (control flow).
 
 User -> App -> Router -> Controller -> Service -> Model -> Service -> Controller -> User
 
-Basic request-response cycle (file level).
+##### Basic request-response cycle (file level).
 
 User -> server.js -> users.routes.js -> users.controller.js -> users.service.js -> users.model.js
 
-Steps
+### Steps
 
-The user makes a GET request on the /api/v1/users endpoint.
-The server gets the request and passes it to the users route callback attached to the /api/v1/users.
-The users route callback executes the users controller callback attached to the GET method on /api/v1/users.
-The users controller callback processes the input  and calls a user service function passing it any arguments it needs and awaits it’s result.
-The user service function takes the input from the controller and calls the user model function, to persist the change to the database, passing it any arguments it needs and awaits it’s result.
-The user model function takes the parameters from the user service function and executes a database action such as query or save etc. to persist the change in the database such as PostgreSQL or MongoDB.
-The user model function receives the response from the database (success or failure) and passes it back to the user service function.
-The user service function may further process the result and pass it back to the users controller callback.
-The users controller callback recieves the result and sends the response back to the user.
+1. The user makes a **GET** request on the **/api/v1/users** endpoint.
+2. The server gets the request and passes it to the **users route callback** attached to the /api/v1/users.
+3. The users route callback executes the **users controller callback** attached to the GET method on /api/v1/users.
+4. The users controller callback processes the input  and calls a **user service function** passing it any arguments it needs and awaits its result.
+5. The user service function takes the input from the controller and calls the **user model function**, to persist the change to the database, passing it any arguments it needs and awaits its result.
+6. The user model function takes the parameters from the user service function and executes a database action such as query or save etc. to **persist the change in the database** such as **PostgreSQL** or **MongoDB**.
+7. The user model function receives the **response from the database** (success or failure) and passes it back to the user **service function**.
+8. The user service function may further process the result and pass it **back to the users controller callback**.
+9. The users controller callback receives the result and **sends the response back to the user**.
 
 Important Notes and Overview
 
