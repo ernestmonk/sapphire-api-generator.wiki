@@ -15,3 +15,9 @@ With Sapphire, the vision is that you _don't have to_ do any of that either. Ins
 With Sapphire, the vision is that you're given a structure, which you may build upon and deviate from as you wish.
 
 The 1.0 release is not the final vision, but it's step towards it!
+
+## Dependancies
+
+Node.js package explosion is another issue. I'm a huge fan of **not** reinventing the wheel and using what is available. However, when it comes to Node and Sapphire, it was a conscious deliberate effort to minimise external dependancies. Anything reasonably small, I tried to build myself, rather than importing a small little package that will itself will import a million other small packages and I would appreciate if any contributors would do the same.
+
+The exception is of course main dependancies like Express, Commander, Mongoose etc. and any reasonably large, well established and stable package that will solve a lot of problems.
