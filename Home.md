@@ -8,7 +8,7 @@ Basic outline of [Sapphire](https://github.com/ernest4/sapphire-api-generator/wi
 
 ###### Basic request-response cycle (control flow).
 
-**User** _->_ **App** _->_ **Router** _->_ **Controller** _->_ **[Service](https://github.com/ernest4/sapphire-api-generator/wiki/Services)** _->_ **[Model](https://github.com/ernest4/sapphire-api-generator/wiki#models)** _->_ **[Service](https://github.com/ernest4/sapphire-api-generator/wiki/Services)** _->_ **Controller** _->_ **User**
+**User** _->_ **App** _->_ **Router** _->_ **Controller** _->_ **[Service](https://github.com/ernest4/sapphire-api-generator/wiki#Services)** _->_ **[Model](https://github.com/ernest4/sapphire-api-generator/wiki#models)** _->_ **[Service](https://github.com/ernest4/sapphire-api-generator/wiki#Services)** _->_ **Controller** _->_ **User**
 
 ###### Basic request-response cycle (file level).
 
