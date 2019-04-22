@@ -14,7 +14,7 @@ With Sapphire, the vision is that you _don't have to_ do any of that either. Ins
 
 With Sapphire, the vision is that you're given a structure, which you may build upon and deviate from as you wish.
 
-The 1.0 release is not the final vision, but it's step towards it!
+The 1.0 release is not the final vision, but it's a step towards it!
 
 ## Dependancies
 
