@@ -1,5 +1,3 @@
-# Tests
-
 ## Integration testing
 
 [Sapphire](https://github.com/ernest4/sapphire-api-generator/wiki/Sapphire) **update** command autogenerates integration tests for a chosen [model(s)](https://github.com/ernest4/sapphire-api-generator/wiki/Models). Writing tests is important, but also tedious process. The vision here is to be able to automate testing as much as possible.
