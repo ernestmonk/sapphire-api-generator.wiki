@@ -1,4 +1,4 @@
-# ```$ sapphire update tests|asset [args...]```
+# ```$ sapphire update tests|asset```
 
 ## Asset Description
 
