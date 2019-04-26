@@ -144,6 +144,6 @@ $ sapphire update user hobbies:ref ref:hobby
 
 Currently there is no [test](https://github.com/ernest4/sapphire-api-generator/wiki/Tests) support for inter model relationships. To test inter model relationships, you'll need to write some custom tests.
 
-Nothing special will happen with the [services](https://github.com/ernest4/sapphire-api-generator/wiki/Services) either as by default they generate some commented out boiler plate which can be used to implement inter model relationships. 
+Nothing special will happen with the [services](https://github.com/ernest4/sapphire-api-generator/wiki/Services#what-gets-generated) either as by default they generate some commented out boiler plate which can be used to implement inter model relationships. 
 
-If you look at the generated JSON you'll notice that the type is an array of references, rather than a single reference. The reason for this is that with mongoose, it's possible to implement one-to-one, one-to-many and many-to-many relationships - _all_ with a **single array of references** and _all_ logic residing in a **single service**. Indeed, this is what the commented out inter model boiler plate in [services](https://github.com/ernest4/sapphire-api-generator/wiki/Services) does!
+If you look at the generated JSON you'll notice that the type is an array of references, rather than a single reference. The reason for this is that with mongoose, it's possible to implement one-to-one, one-to-many and many-to-many relationships - _all_ with a **single array of references** and _all_ logic residing in a **single service**. Indeed, this is what the commented out inter model boiler plate in [services](https://github.com/ernest4/sapphire-api-generator/wiki/Services#what-gets-generated) does!
