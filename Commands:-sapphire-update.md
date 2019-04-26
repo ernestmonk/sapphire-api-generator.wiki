@@ -6,6 +6,12 @@ After a model is generated, you may update it with it's schema to reflect busine
 
 ## CLI
 
+The CLI method is a nice shorthand, but currently a more limited offering compared to direct schema manipulation in schema.json which gives you full power. However with direct schema manipulation, you must remember to run 
+
+```$ sapphire update tests asset_name``` 
+
+to generate new tests for your new schema.
+
 ### Example 1:
 
 ```
@@ -44,8 +50,11 @@ Will generate:
 #### Syntax
 
 * There must be a space before and after a comma. e.g. **good** : ```example , text``` , **bad** : ```example,text```
-* String literals must have an outer double quoted string. e.g. **good** : ```"'o'"``` , **bad** : ```"o"```
-* WIP...
+* String literals must have an **inner single quoted** and an **outer double quoted** string. e.g. **good** : ```"'o'"``` , **bad** : ```"o"```
+* Some properties has defaults if not specified. e.g. ```required``` will generate a generic message "asset_name must have value type_name", which can be overridden ```required:"Please provide a value"```.
+* Sometimes double quotes are **optional** e.g. all of these are valid ```birthDay:date default:Date.now , anniversary:"date" default:"Date.now" ```.
+* Sometimes double quotes are **mandatory** e.g. when providing string literals as previously mentioned, but also when using arrays ```books:"[string]" , gender:string enum:"['m','f','o']"```. This is because terminal treats ```[]``` in a special way and must be escaped with strings. They may also be escaped with a less readable backslashes approach e.g. ```threed:\[\[\[\]\]\]``` vs ```threed:"[[[]]]"```.
+* There are extra **auth** and **createdDate** fields which are internal to Sapphire and explained in the [model](https://github.com/ernest4/sapphire-api-generator/wiki/Models/) page.
 
 #### Currently, only shallow structures can be defined in CLI.
 
@@ -76,7 +85,7 @@ Supported, simple one level deep.
   }
 ```
 
-If you wish to have deep arbitrary nesting, you are free to edit the schema.json directly.
+If you wish to have deep arbitrary nesting, you are free to edit the schema.json directly. Original intention was to have deep nesting available in CLI, but it became questionable if the idea will be of good use and it was a challenge picking suitable syntax to represent this. The one dimensional CLI interface is perfectly suitable for shallow flat field definitions, but a two dimensional JSON plane currently seems the best choice for defining deep nesting.
 
 ### List of possible types in Sapphire:
 
@@ -130,5 +139,3 @@ $ sapphire update user hobbies:ref ref:hobby
   },
 // ... rest of model
 ```
-
-The CLI method is a nice shorthand, but currently a more limited offering compared to direct schema manipulation which gives you full access. With direct schema manipulation, you must remember to run **sapphire update tests asset_name** 
