@@ -1,5 +1,3 @@
-# Services
-
 ## Overview
 
 This is where the industry seems to be heading. Companies, especially large ones such as Amazon and GitHub are moving towards service based architecture. In a nutshell, services break up your application logic into small reusable chunks. Indeed, this is an architecture that can scale indefinitely.
