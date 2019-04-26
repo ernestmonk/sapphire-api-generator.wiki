@@ -54,7 +54,7 @@ Will generate:
 * Some properties has defaults if not specified. e.g. ```required``` will generate a generic message "asset_name must have value type_name", which can be overridden ```required:"Please provide a value"```.
 * Sometimes double quotes are **optional** e.g. all of these are valid ```birthDay:date default:Date.now , anniversary:"date" default:"Date.now" ```.
 * Sometimes double quotes are **mandatory** e.g. when providing string literals as previously mentioned, but also when using arrays ```books:"[string]" , gender:string enum:"['m','f','o']"```. This is because terminal treats ```[]``` in a special way and must be escaped with strings. They may also be escaped with a less readable backslashes approach e.g. ```threed:\[\[\[\]\]\]``` vs ```threed:"[[[]]]"```.
-* There are extra **auth** and **createdDate** fields which are internal to Sapphire and explained in the [model](https://github.com/ernest4/sapphire-api-generator/wiki/Models/) page.
+* There are extra **auth** and **createdDate** fields which are internal to Sapphire and explained in the [model](https://github.com/ernest4/sapphire-api-generator/wiki/Models#default-fields) page.
 
 #### Currently, only shallow structures can be defined in CLI.
 
