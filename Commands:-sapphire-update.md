@@ -1,4 +1,4 @@
-# Commands: sapphire update
+# ```$ sapphire update tests|asset [args...]```
 
 ## Asset Description
 
