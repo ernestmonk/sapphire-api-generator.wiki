@@ -1,5 +1,3 @@
-# Feature road map
-
 ## All of the ideas here are subject to change at any time and have no fixed timeline!
 
 ## Asset description language (ADL) for generate and update commands:
