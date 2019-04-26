@@ -113,12 +113,22 @@ exports.deleteUser = async userId => {
 
 The comments should hopefully be a sufficient self explanatory guide, please give feedback if they aren't! Either way, here's a more detailed explanation.
 
-WIP...soon :) 
+## Example: User and Hobby
+
+### One to One, User 1:1 Hobby
+
+wip...
+
+### One to Many, User 1:m Hobby
+
+wip...
+
+### Many to Many, User m:n Hobby
+
+wip...
 
 ## Why not generate inter model relationships too?
 
-Good question and there _was_ a prototype for this feature in the works. What was discovered is that it would add quite a bit more complexity to services than seemingly needed.
+Good question and there _was_ a prototype for this feature in the works. What was discovered is that it would add quite a bit more complexity to services than seemingly needed, especially because only the index and show endpoints need any special consideration and it is trivial to uncomment and add the few extra lines of code needed to wire up the inter model relationships manually.
 
-The way Sapphire file generation currently works is with templates which overwrite the old file if there is a change.
-
-WIP...
+The generation may still come eventually, but for now, it will have to do.
