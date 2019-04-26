@@ -124,3 +124,7 @@ No idea what's involved here. Based on limited knowledge this could be anywhere 
 ## TypeScript support
 
 Vanilla JavaScript can be a pain to debug. Types may help.
+
+## Intelligent delete
+
+Currently delete simply gets rid of files associated with the chosen asset. However, if there is any asset that holds references to the deleted asset, it will still have those dangling references and may cause errors. Intelligent delete would check the project and remove it's dependancies from other model schemas and services. Naturally, this step can only come after implementing inter model relationship logic as the delete step will use the same logic to alter the service file(s). 
