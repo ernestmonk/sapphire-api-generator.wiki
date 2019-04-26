@@ -1,8 +1,6 @@
-# Extras
-
 Optional extras that are either opt-in or opt-out when generating the project are detailed here.
 
-## sapphire init
+## ```$ sapphire init```
 
     --no-git       don't add a git repo
 The...
