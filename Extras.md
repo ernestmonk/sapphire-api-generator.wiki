@@ -2,6 +2,8 @@ Optional extras that are either opt-in or opt-out when generating the project ar
 
 ## ```$ sapphire init```
 
+![Alt Text](https://media.giphy.com/media/lT9fOcP6wusCp8l3aJ/giphy.gif)
+
     --no-git       don't add a git repo
 The...
     
@@ -31,7 +33,7 @@ The...
                  you inline, it is now your responsibility to maintain the model
                  schema and any relations.
 
-## sapphire update
+## ```$ sapphire update```
 
     -a, --auth      add authorization of routes
 The...
