@@ -35,7 +35,7 @@ This some little extra custom print messages that show requests and parameters t
 
 Inlining will generate only model.js files with the model objects embedded within them. It is thus currently not possible to go back and modify those files to add new fields to model schema via CLI as Sapphire uses templates that overwrite files, rather than append files.
 
-## ```$ sapphire update```
+## ```$ sapphire generate```
 
     -a, --auth      add authorization of routes
 To add authorization quickly just select this option on any model you decide to generate. The authorization offering here is JSON Web Token based [auth0](https://auth0.com/). You must have auth0 account to use this as you will need to add auth0 API information, the **DOMAIN**, **AUDIENCE**, **CLIENT_ID** and **CLIENT_SECRET** to the generated **.env** file. 
