@@ -115,9 +115,9 @@ exports.deleteUser = async userId => {
 
 The comments above should hopefully be a sufficient self explanatory guide, please give feedback if they aren't! Either way, here's a more detailed explanation as an example.
 
-Only the index and show endpoints need any special consideration. In create, update and delete endpoints, the reference array is dealt with at the api caller level as it is embedded in the body of the request.
+Only the index and show endpoints need any special consideration. In create, update and delete endpoints, the reference array is dealt with at the api caller level as it is embedded in the body of the request. Note that by reference array in the body of the request, I'm directly referring to for e.g. **hobbies** field found in User schema, not the special **references** array that's only needed for the index endpoint!
 
-The back end supports the most open relationship, many-to-many, by default. It's up to the api caller to add restrictions to force it into one-to-many or one-to-one.
+The back end supports the most open relationship, many-to-many, by default. It's up to the api caller and/or the api developer to add restrictions to force it into one-to-many or one-to-one.
 
 ### indexUser
 
@@ -159,7 +159,7 @@ This sample front end request builds the references object array. It will find a
 
 ### One (or Many) to Many, User 1:m Hobby
 
-This request will fetch one (or more) users that has multiple hobbies.
+This request will fetch one (or more) users that has/have multiple hobbies.
 
 ```javascript
   const response = await axios.get('api/v1/user', {
@@ -196,23 +196,23 @@ exports.showUser = async userId => {
 };
 ```
 
-Normally without the relationship logic, the show endpoint will find a user with certain id and return it. With a little extra logic, the user's array of references is populated by looping over and making further requests to mongoose to fetch one (or more) books and hobbies and insert them into the user object before returning user. Again, it's apparent service makes no discrimination whether there's one or more references in the array and will return everything. It's up to the api developer to add extra logic to restrict this to one if prefered.
+Normally without the relationship logic, the show endpoint will find a user with certain id and return it. With a little extra logic, the user's array of references is populated by looping over and making further queries to mongoose to fetch one (or more) books and hobbies and insert them into the user object before returning user. Again, it's apparent that the service makes no discrimination whether there's one or more references in the array and will return everything. It's up to the api developer to add extra logic to restrict this if needed.
 
 ## Why not populate()?
 
-You may think that it might be better to use populate instead of making separate requests. The issue with populate() is that the populated items are directly embedded into the same user mongo BSON object before returning from the query. The problem with here is that there is a limit of 16 MB to the document size! Converting to a regular JavaScript object and populating manually like so will have no such limitations. Sapphire aims to be a little generic in this regard and facilitate arbitrarily large object returns to api calls.
+You may think that it might be better to use populate instead of making separate requests. The issue with populate() is that the populated items are directly embedded into the same user Mongo BSON object before returning from the query. The problem here is that there is a limit of 16 MB to the document size! Converting to a regular JavaScript object and populating manually like so will have no such limitations. Sapphire aims to be generic in this regard and facilitate arbitrarily large object returns to api calls.
 
 Of course, you're free to disregard all of this and add populate() if you wish. That freedom is, after all, the point of Sapphire.
 
 ## One Service, Many-to-Many
 
-You may have noticed at this point that there is a many to many relationship, yet there's no service logic to support this in hobby or book model. That's because it's not needed! It is a better idea to keep a single set of references in one place e.g. user referencing book(s), than keeping two sets of references e.g. user referencing book(s) and book referencing user(s). The nature of NoSQL mongoose, compared to that of say SQL Postgres is that it's generally harder to keep the state consistent due to _eventual_ consistency of NoSQL databases.
+You may have noticed at this point that there is a many to many relationship, yet there's no service logic to support this in hobby or book model. That's because it's not needed! It is a better idea to keep a single set of references in one place e.g. user referencing book(s), rather than keeping two sets of references e.g. user referencing book(s) and book referencing user(s). The nature of NoSQL mongoose, compared to that of say SQL Postgres is that it's generally harder to keep the state consistent due to _eventual_ consistency of NoSQL databases. Thus references can go out of sync much easier the more of them you have.
 
 But how do you query?
 
 **e.g. get a user with all his/her books**
 
-This is obvious, make a GET request for a user given an id **/api/v1/user/345b5hj4jn43kj5n3**. This will fetch a user and populate all of it's books before returning as mentioned previously.
+This is obvious, make a GET request for a user given an id **/api/v1/user/345b5hj4jn43kj5n3**. This will fetch a user and populate all of his/her books before returning as mentioned previously.
 
 **e.g. get all users that have a book(s)**
 
