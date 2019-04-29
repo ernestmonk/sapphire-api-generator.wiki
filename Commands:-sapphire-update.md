@@ -47,6 +47,29 @@ Will generate:
 
 ### Notes:
 
+#### WARNING: updating a field is a write, not append operation!
+
+Currently when the field is updated, the contents are replaced with the a new body containing the update values.
+
+Example: update the user to have a name field of type string with unique property
+
+```
+$ sapphire update user name:string unique
+```
+
+if you then go ahead and:
+
+```
+$ sapphire update user name:string required
+```
+
+Sapphire will replace the old field body with a new field body that has the **required** property only!
+The only way to append an update to a field is to either modify the schema.json directly and/or write out the complete field like:
+
+```
+$ sapphire update user name:string unique required
+```
+
 #### Syntax
 
 * There must be a space before and after a comma. e.g. **good** : ```example , text``` , **bad** : ```example,text```
