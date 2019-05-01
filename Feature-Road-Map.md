@@ -132,3 +132,7 @@ Currently delete simply gets rid of files associated with the chosen asset. Howe
 ## Update the model fields rather than overwrite
 
 Currently Sapphire update command [replaces old field body with new one](https://github.com/ernest4/sapphire-api-generator/wiki/Commands:-sapphire-update#warning-updating-a-field-is-a-write-not-append-operation). In future, it should simply add the new property to the field body instead of overwriting it.
+
+## GeoJSON support
+
+Currently Sapphire has issues with GeoJSON and needs special support when using JSON backed schemas.
